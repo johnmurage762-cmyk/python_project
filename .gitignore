@@ -1,0 +1,11 @@
+/.python-version
+/.venv
+/.vscode
+/calculator.py
+/hello.py
+/john.py
+/main.py
+/pyproject.toml
+/README.md
+/recon_test.py
+/src
