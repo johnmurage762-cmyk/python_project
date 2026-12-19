@@ -2,7 +2,7 @@ import customtkinter as ctk
 import ast
 import operator 
 app = ctk.CTk()
-app.title("My calculator")
+app.title("DIGIT")
 app.geometry("320x500")
 display = ctk.CTkEntry(app, font=("Arial", 20), height=70, justify="left")
 display.grid(row=0, column=0, columnspan=4, padx=10, pady=20, sticky="ew")
@@ -44,6 +44,7 @@ def backspace():
     text = display.get()
     display.delete(0, "end")
     display.insert(0, text[:-1])
+OPERATORS = ["/", "*", "-", "+", "="]
 buttons = [
     "C", "(", ")", "/",
     "7", "8", "9", "*",
@@ -52,7 +53,16 @@ buttons = [
     "0", ".", "=", "DEL",
 ]
 for i, char in enumerate(buttons):
+    if char in OPERATORS:
+        color = "#8442f5"
+    elif char == "C":
+        color = "#27def2"
+    else:
+        color = "#3d3221"
+
     btn = ctk.CTkButton(app, text=char, width=60, height=60,
+                        corner_radius=20, font=("Arial", 18, "bold"),
+                        fg_color=color,
                         command=lambda c=char: press(c))
     btn.grid(row=i // 4 + 1, column=i % 4, padx=5, pady=5)
 app.bind("<Return>", lambda event: calculate())
